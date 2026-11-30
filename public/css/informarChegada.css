@@ -1,4 +1,4 @@
-#tituloPagina{
+/* #tituloPagina{
     border-bottom: 3px solid;
     width:120%;
 }
@@ -91,11 +91,11 @@ html
     background-color:#EEEEEE;
     border:solid;
     border-width: 1 !important;
-}
+} */
 
 
 /* Just common table stuff. Really. */
-table  { 
+/* table  { 
     border-collapse: collapse; 
     width:100%;
  }
@@ -126,4 +126,4 @@ caption{
 table{
     border-collapse: inherit !important;
     border-spacing: 0px;
-}
+} */
