@@ -50,7 +50,6 @@ function abrirModalChamadaPacienteNovamente(paciente){
 }
 
 
-
 function abrirModalPacienteExtra (){
     var _token = $('input[name="_token"]').val();
         $.ajax({
@@ -68,32 +67,144 @@ function abrirModalPacienteExtra (){
 }
 
 
+ // ALERTS - TOAST PERSONALIZADO
 
+function mostrarToast(tipo, titulo, mensagem) {
 
-//ALERTS
-function alertDeErro(listaDeCamposInvalidos){
-    console.log("chegou")
-    document.getElementById('alert-erro').style.display = 'block';
-    var lista  = [];
-    for(const item of listaDeCamposInvalidos){
-        lista =  lista + "<li>" + item +"</li>" ;
+    var container = document.getElementById('toast-container');
+
+    if (!container) {
+        console.error('Container de toast não encontrado.');
+        return;
+    }
+
+    var icones = {
+        error: '✕',
+        success: '✓',
+        warning: '!',
+        info: 'i'
     };
 
-    document.getElementById("lista").innerHTML = "Erro ao efetuar cadastro:" + lista;
+    var toast = document.createElement('div');
+    toast.className = 'toast-custom ' + tipo;
 
-    setTimeout(
-        function(){
-                document.getElementById('alert-erro').style.display = 'none'}, 5000);
+    var icone = document.createElement('div');
+    icone.className = 'toast-custom-icon';
+    icone.textContent = icones[tipo] || 'i';
+
+    var conteudo = document.createElement('div');
+    conteudo.className = 'toast-custom-content';
+
+    var tituloElemento = document.createElement('div');
+    tituloElemento.className = 'toast-custom-title';
+    tituloElemento.textContent = titulo;
+
+    var mensagemElemento = document.createElement('div');
+    mensagemElemento.className = 'toast-custom-message';
+
+    // Aceita uma mensagem ou uma lista de mensagens
+    if (Array.isArray(mensagem)) {
+
+        mensagem.forEach(function (texto) {
+            var linha = document.createElement('div');
+            linha.textContent = texto;
+            mensagemElemento.appendChild(linha);
+        });
+
+    } else {
+        mensagemElemento.textContent = mensagem || '';
+    }
+
+    var botaoFechar = document.createElement('button');
+    botaoFechar.type = 'button';
+    botaoFechar.className = 'toast-custom-close';
+    botaoFechar.innerHTML = '&times;';
+    botaoFechar.setAttribute('aria-label', 'Fechar alerta');
+
+    var progresso = document.createElement('div');
+    progresso.className = 'toast-custom-progress';
+
+    conteudo.appendChild(tituloElemento);
+    conteudo.appendChild(mensagemElemento);
+
+    toast.appendChild(icone);
+    toast.appendChild(conteudo);
+    toast.appendChild(botaoFechar);
+    toast.appendChild(progresso);
+
+    container.appendChild(toast);
+
+    var timer;
+
+    function removerToast() {
+
+        clearTimeout(timer);
+
+        toast.classList.add('removendo');
+
+        setTimeout(function () {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }
+
+    botaoFechar.addEventListener('click', removerToast);
+
+    timer = setTimeout(removerToast, 5000);
 }
 
-function alertDeSucesso(){
-    document.getElementById('alert-success').style.display = 'block';
-    
-    setTimeout(
-        function(){
-                document.getElementById('alert-success').style.display = 'none'}, 2000);
+
+// ALERTA DE ERRO
+function alertDeErro(mensagens) {
+
+    // Se recebeu uma lista, são erros de validação do cadastro
+    if (Array.isArray(mensagens)) {
+
+        var mensagemFormatada = mensagens
+            .map(function(mensagem) {
+                return "• " + mensagem;
+            })
+            .join("\n");
+
+        mostrarToast(
+            'error',
+            'Erro ao efetuar cadastro',
+            mensagemFormatada
+        );
+
+    } else {
+
+        // Se recebeu uma mensagem única, exibe diretamente
+        mostrarToast(
+            'error',
+            'Atenção',
+            mensagens
+        );
+    }
 }
 
+
+// ALERTA DE SUCESSO
+function alertDeSucesso() {
+
+    mostrarToast(
+        'success',
+        'Sucesso!',
+        'Paciente cadastrado com sucesso.'
+    );
+}
+
+
+// ALERTA DE EXCLUSÃO
+function alertExclusaoDeSucesso() {
+
+    mostrarToast(
+        'success',
+        'Paciente excluído',
+        'Paciente excluído com sucesso.'
+    );
+}
 
 
 
@@ -146,11 +257,6 @@ function EnterKeyFilter()
    }
  }
 
-
-
-
-
-
  var idPacienteASerExcluido ;
 
 
@@ -186,67 +292,84 @@ function EnterKeyFilter()
  
 
  
-
-
-function adicionarPacienteExtra(){
+function adicionarPacienteExtra() {
 
     var listaDeCamposInvalidos = [];
+
     var nome = formularioPacienteExtra.paciente.value;
     var sala = formularioPacienteExtra.salaPacienteExtra.value;
     var turno = formularioPacienteExtra.turnoPacienteExtra.value;
-   
-    if(nome ==""){
-         listaDeCamposInvalidos.push("É necessário selecionar um paciente");
+    var motivo = formularioPacienteExtra.motivoPacienteExtra.value;
+
+    if (nome == "") {
+        listaDeCamposInvalidos.push("É necessário selecionar um paciente");
     }
 
-    if(sala ==""){
+    if (sala == "") {
         listaDeCamposInvalidos.push("É necessário selecionar uma sala");
     }
-    if(turno ==""){
+
+    if (turno == "") {
         listaDeCamposInvalidos.push("É necessário selecionar um turno");
     }
 
-    if(listaDeCamposInvalidos.length > 0){
+    if (motivo === "" || motivo === null) {
+        listaDeCamposInvalidos.push("É necessário selecionar um motivo");
+    }
+
+    if (listaDeCamposInvalidos.length > 0) {
+
         alertDeErro(listaDeCamposInvalidos);
-         return 0;
-     } else {
+        return 0;
+
+    } else {
+
         alertDeSucesso();
 
-        setTimeout(
-            function(){
-                document.formularioPacienteExtra.submit();;}, 1000);
-        
-     }
+        setTimeout(function () {
+            document.formularioPacienteExtra.submit();
+        }, 1000);
+
+    }
 }
 
-/*
+// Abrir modal de filtro do PDF
+function abrirModalPdf() {
+    $('#modalPdf').modal('show');
+}
 
+// Validar período antes de gerar o PDF
+// Validar período antes de gerar o PDF
 
-$(document).ready(function(){
-    $("#myInput").on("keyup", function() {
-      var value = $(this).val().toLowerCase();
-      $(".dropdown-menu li").filter(function() {
-        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
-      });
-    });
-  });
-*/
+function validarPeriodoPdf() {
 
+    var dataInicio = document.getElementById("dataInicioPdf").value;
+    var dataFim = document.getElementById("dataFimPdf").value;
 
+    if (dataInicio === "" || dataFim === "") {
 
-/*
-MUITO IMPORTANTE
-window.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('voice-form');
-    const input = document.getElementById('speech');
-    
+        alertDeErro(
+            "Informe a data de início e a data de fim."
+        );
 
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const toSay = input.value.trim();
-      const utterance = new SpeechSynthesisUtterance(toSay);
-      speechSynthesis.speak(utterance);
-      input.value = '';
-    });
-  });
-  */
+        return false;
+    }
+
+    if (dataInicio > dataFim) {
+
+        alertDeErro(
+            "A data de início não pode ser maior que a data de fim."
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+// Limpar campos de data do filtro PDF
+function limparDatasPdf() {
+    document.getElementById("dataInicioPdf").value = "";
+    document.getElementById("dataFimPdf").value = "";
+}
+

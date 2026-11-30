@@ -22,6 +22,8 @@ Route::group(['middleware' => 'auth'], function () {
     Route::resource('/paciente','PacienteController');
    
     //pacienteDoDiaController
+    Route::get('/pacienteDoDia/pdf', 'PacienteDoDiaController@imprimirPdf')
+      ->name('pacienteDoDia.pdf');
     Route::resource('/pacienteDoDia','PacienteDoDiaController');
     Route::post('/pacienteExtra','PacienteDoDiaController@storePacienteExtra');
     Route::get('/todosPacientes','PacienteDoDiaController@todosPacientes')->name('autocompletePacientes.fetch');
@@ -31,5 +33,5 @@ Route::group(['middleware' => 'auth'], function () {
      //PainelController
     Route::resource('/painel','PainelController');
    
-
+   
   });   

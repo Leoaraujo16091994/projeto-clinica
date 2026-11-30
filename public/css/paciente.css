@@ -1,95 +1,356 @@
-#tituloPagina{
+
+/* =========================
+   TÍTULO DA PÁGINA
+========================= */
+
+#tituloPagina {
     border-bottom: 3px solid;
 }
-.btn-toolbar{
-    float:right;
-}   
-#btnCadastrar{
-  left:2%;
+
+/* =========================
+   BOTÕES
+========================= */
+
+.btn-toolbar {
+    float: right;
 }
 
-label{
-   font-weight: bold;
-   font-size:15px;
+#btnCadastrar {
+    left: 2%;
 }
 
-#alert-erro{
-  position:fixed; 
-  top: 0px; 
-  left: 30%; 
-  width: 40%;
-  z-index:9999; 
-  border-radius:0px;
-  margin-left: auto;
-  margin-right: auto;
-}
-  
-#alert-success{
-  position:fixed; 
-  top: 0px; 
-  left: 30%; 
-  width: 40%;
-  z-index:9999; 
-  border-radius:0px;
-  margin-left: auto;
-  margin-right: auto;
+/* =========================
+   LABELS
+========================= */
+
+label {
+    font-weight: bold;
+    font-size: 15px;
 }
 
-#alert-exclusao-success{
-  position:fixed; 
-  top: 0px; 
-  left: 30%; 
-  width: 40%;
-  z-index:9999; 
-  border-radius:0px;
-  margin-left: auto;
-  margin-right: auto;
-}
-html {
-  position:fixed;
-  width:100%;
-  height:100%;
-}
-
-#teste{
-  color:#73879C;
-}
-
-#teste:hover{
-  color:black;
-  cursor: pointer;
-    
-}
-
-tr,th{
-  background:#eee; 
-  text-align: center;
-  color: #73879c !important;
-}
+/* =========================
+   HTML
+========================= */
 
 html {
-  position:fixed;
-  width:100%;
-  height:110%;
+    position: fixed;
+    width: 100%;
+    height: 110%;
 }
 
-thead{
-  position:center;
-  caption-side: top; 
-  color: #73879c !important;
+/* =========================
+   TESTE
+========================= */
+
+#teste {
+    color: #73879C;
 }
 
-#listar-usuario{
-
-  border-collapse: inherit !important;
-  border-spacing: 0px;
+#teste:hover {
+    color: black;
+    cursor: pointer;
 }
 
+/* =========================
+   TABELA
+========================= */
 
+tr,
+th {
+    background: #eee;
+    text-align: center;
+    color: #73879c !important;
+}
 
+thead {
+    caption-side: top;
+    color: #73879c !important;
+}
 
+#lista-pacientes {
+    width: 100% !important;
+    margin-top: 2%;
+    border-collapse: inherit !important;
+    border-spacing: 0;
+}
 
+/* Rolagem interna da tabela */
+#lista-pacientes_wrapper .dataTables_scrollBody {
+    height: 60vh !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+}
 
+/* Cabeçalho da tabela */
+#lista-pacientes_wrapper .dataTables_scrollHead {
+    overflow: hidden !important;
+}
 
+/* =========================
+   TOAST - CONTAINER
+========================= */
 
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
 
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 360px;
+    max-width: calc(100% - 40px);
+}
+
+/* =========================
+   TOAST - BASE
+========================= */
+
+.toast-custom {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px 18px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    border-left: 5px solid #dc3545;
+
+    overflow: hidden;
+
+    animation: toastEntrada 0.35s ease forwards;
+}
+
+/* =========================
+   TOAST - ÍCONE
+========================= */
+
+.toast-custom-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* =========================
+   TOAST - CONTEÚDO
+========================= */
+
+.toast-custom-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-custom-title {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+
+    margin-bottom: 4px;
+}
+
+.toast-custom-message {
+    font-size: 14px;
+    color: #495057;
+
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+/* =========================
+   TOAST - BOTÃO FECHAR
+========================= */
+
+.toast-custom-close {
+    border: none;
+    background: transparent;
+
+    color: #6c757d;
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+    padding: 0;
+}
+
+/* =========================
+   TOAST - ERRO
+========================= */
+
+.toast-custom.error {
+    background: #fff1f2;
+    border-left-color: #dc3545;
+}
+
+.toast-custom.error .toast-custom-icon {
+    color: #dc3545;
+    background: #ffe0e3;
+}
+
+.toast-custom.error .toast-custom-title {
+    color: #dc3545;
+}
+
+.toast-custom.error .toast-custom-message {
+    color: #842029;
+}
+
+/* =========================
+   TOAST - SUCESSO
+========================= */
+
+.toast-custom.success {
+    background: #f0fdf4;
+    border-left-color: #198754;
+}
+
+.toast-custom.success .toast-custom-icon {
+    color: #198754;
+    background: #d1fae5;
+}
+
+.toast-custom.success .toast-custom-title {
+    color: #198754;
+}
+
+.toast-custom.success .toast-custom-message {
+    color: #166534;
+}
+
+/* =========================
+   TOAST - AVISO
+========================= */
+
+.toast-custom.warning {
+    background: #fffbeb;
+    border-left-color: #ffc107;
+}
+
+.toast-custom.warning .toast-custom-icon {
+    color: #b58105;
+    background: #fef3c7;
+}
+
+.toast-custom.warning .toast-custom-title {
+    color: #b58105;
+}
+
+/* =========================
+   TOAST - INFORMAÇÃO
+========================= */
+
+.toast-custom.info {
+    background: #eff6ff;
+    border-left-color: #0d6efd;
+}
+
+.toast-custom.info .toast-custom-icon {
+    color: #0d6efd;
+    background: #dbeafe;
+}
+
+.toast-custom.info .toast-custom-title {
+    color: #0d6efd;
+}
+
+/* =========================
+   TOAST - BARRA DE TEMPO
+========================= */
+
+.toast-custom-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+    width: 100%;
+
+    background: rgba(0, 0, 0, 0.12);
+
+    animation: toastProgresso 5s linear forwards;
+}
+
+/* =========================
+   TOAST - ANIMAÇÕES
+========================= */
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+@keyframes toastProgresso {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0;
+    }
+}
+
+/* =========================
+   TOAST - REMOÇÃO
+========================= */
+
+.toast-custom.removendo {
+    animation: toastSaida 0.3s ease forwards;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 576px) {
+
+    #toast-container {
+        top: 10px;
+        right: 10px;
+
+        width: calc(100% - 20px);
+        max-width: none;
+    }
+
+    .btn-toolbar {
+        float: none;
+    }
+}

@@ -9,18 +9,19 @@ class PacienteDoDia extends Model
 {
   protected $table = 'pacientes_do_dia';
 
-  protected  $fillable =[
-      'paciente_pk',
-      'chegou',
-      'chamado',
-      'observacao',
-      'sala_do_dia',
-      'chamar_acompanhante',
-      'chamado_painel',
-      'created_at',
-      'updated_at',
-      'turno_do_dia'
-  ];
+    protected $fillable = [
+        'paciente_pk',
+        'chegou',
+        'chamado',
+        'observacao',
+        'sala_do_dia',
+        'chamar_acompanhante',
+        'chamado_painel',
+        'created_at',
+        'updated_at',
+        'turno_do_dia',
+        'motivo_paciente_extra'
+    ];  
 
 
     public static function getBuscarPacientesDoDia(Request $request)
