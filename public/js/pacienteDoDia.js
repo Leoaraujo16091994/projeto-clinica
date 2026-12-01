@@ -1,345 +1,276 @@
 
-var pacienteSelecionadoChegada ;
+/* =========================
+   PACIENTE SELECIONADO
+========================= */
+
+var pacienteSelecionadoChegada;
 var pacienteSelecionadoChamada;
+var idPacienteASerExcluido;
 
 
-function buscarPaciente(){
-    formulario = formulario;
+/* =========================
+   PESQUISAR PACIENTES DO DIA
+========================= */
+
+function buscarPaciente() {
+
+    var formulario = document.getElementById("formulario");
+
     formulario.method = "get";
-    formulario.action = "pacienteDoDia";
+    formulario.action = "/pacienteDoDia";
     formulario.submit();
- }
-
- //BOTAO LIMPAR CAMPOS
- function limparCampos(){
-    var nome = document.getElementById("nomeCompleto");
-    var diasDaSemana = document.getElementById("diasDaSemana");
-    var turno = document.getElementById("turno");
-    var sala = document.getElementById("sala"); 
-
-    nome ? document.getElementById("nomeCompleto").value = "":null;
-    diasDaSemana ? document.getElementById("diasDaSemana").value = "":null;
-    turno ? document.getElementById("turno").value = "":null;
-    sala ? document.getElementById("sala").value = "":null;
 }
 
 
+/* =========================
+   MODAIS
+========================= */
 
-// MODALS
-function abrirModalChamadaAcompanhante(paciente){
-    this.pacienteSelecionadoChamada = paciente
-    $('#modalChamadaAcompanhante').modal('show');
-}
-function abrirModalConfirmacaoCadastroPaciente (){
-    $('#modalConfirmacaoCadastro').modal('show');
-}
-
-function abrirModalInformarChegadaPaciente (paciente){
-    this.pacienteSelecionadoChegada = paciente;
-    $('#modalChegada').modal('show');
-}
-
-function abrirModalChamadaPaciente (paciente){
-    this.pacienteSelecionadoChamada = paciente
-    $('#modalChamada').modal('show');
-}
-
-function abrirModalChamadaPacienteNovamente(paciente){
-    this.pacienteSelecionadoChamada = paciente
-    $('#modalChamadaNovamente').modal('show');
+function abrirModalConfirmacaoCadastroPaciente() {
+    abrirModal("modalConfirmacaoCadastro");
 }
 
 
-function abrirModalPacienteExtra (){
-    var _token = $('input[name="_token"]').val();
-        $.ajax({
-            url: '/todosPacientes',
-            type: 'get',
-            success: function (retorno) {
-                $('#listaPacienteExtra').fadeIn();  
-                $('#listaPacienteExtra').html(retorno);
-        
-            }, error: function () {
-                console.log(erro, er);
-            }
-         });
-    $('#modalPacienteExtra').modal('show');
+function abrirModalChamadaAcompanhante(paciente) {
+
+    pacienteSelecionadoChamada = paciente;
+
+    abrirModal("modalChamadaAcompanhante");
 }
 
 
- // ALERTS - TOAST PERSONALIZADO
+function abrirModalInformarChegadaPaciente(paciente) {
 
-function mostrarToast(tipo, titulo, mensagem) {
+    pacienteSelecionadoChegada = paciente;
 
-    var container = document.getElementById('toast-container');
-
-    if (!container) {
-        console.error('Container de toast não encontrado.');
-        return;
-    }
-
-    var icones = {
-        error: '✕',
-        success: '✓',
-        warning: '!',
-        info: 'i'
-    };
-
-    var toast = document.createElement('div');
-    toast.className = 'toast-custom ' + tipo;
-
-    var icone = document.createElement('div');
-    icone.className = 'toast-custom-icon';
-    icone.textContent = icones[tipo] || 'i';
-
-    var conteudo = document.createElement('div');
-    conteudo.className = 'toast-custom-content';
-
-    var tituloElemento = document.createElement('div');
-    tituloElemento.className = 'toast-custom-title';
-    tituloElemento.textContent = titulo;
-
-    var mensagemElemento = document.createElement('div');
-    mensagemElemento.className = 'toast-custom-message';
-
-    // Aceita uma mensagem ou uma lista de mensagens
-    if (Array.isArray(mensagem)) {
-
-        mensagem.forEach(function (texto) {
-            var linha = document.createElement('div');
-            linha.textContent = texto;
-            mensagemElemento.appendChild(linha);
-        });
-
-    } else {
-        mensagemElemento.textContent = mensagem || '';
-    }
-
-    var botaoFechar = document.createElement('button');
-    botaoFechar.type = 'button';
-    botaoFechar.className = 'toast-custom-close';
-    botaoFechar.innerHTML = '&times;';
-    botaoFechar.setAttribute('aria-label', 'Fechar alerta');
-
-    var progresso = document.createElement('div');
-    progresso.className = 'toast-custom-progress';
-
-    conteudo.appendChild(tituloElemento);
-    conteudo.appendChild(mensagemElemento);
-
-    toast.appendChild(icone);
-    toast.appendChild(conteudo);
-    toast.appendChild(botaoFechar);
-    toast.appendChild(progresso);
-
-    container.appendChild(toast);
-
-    var timer;
-
-    function removerToast() {
-
-        clearTimeout(timer);
-
-        toast.classList.add('removendo');
-
-        setTimeout(function () {
-            if (toast.parentNode) {
-                toast.parentNode.removeChild(toast);
-            }
-        }, 300);
-    }
-
-    botaoFechar.addEventListener('click', removerToast);
-
-    timer = setTimeout(removerToast, 5000);
+    abrirModal("modalChegada");
 }
 
 
-// ALERTA DE ERRO
-function alertDeErro(mensagens) {
+function abrirModalChamadaPaciente(paciente) {
 
-    // Se recebeu uma lista, são erros de validação do cadastro
-    if (Array.isArray(mensagens)) {
+    pacienteSelecionadoChamada = paciente;
 
-        var mensagemFormatada = mensagens
-            .map(function(mensagem) {
-                return "• " + mensagem;
-            })
-            .join("\n");
-
-        mostrarToast(
-            'error',
-            'Erro ao efetuar cadastro',
-            mensagemFormatada
-        );
-
-    } else {
-
-        // Se recebeu uma mensagem única, exibe diretamente
-        mostrarToast(
-            'error',
-            'Atenção',
-            mensagens
-        );
-    }
+    abrirModal("modalChamada");
 }
 
 
-// ALERTA DE SUCESSO
-function alertDeSucesso() {
+function abrirModalChamadaPacienteNovamente(paciente) {
 
-    mostrarToast(
-        'success',
-        'Sucesso!',
-        'Paciente cadastrado com sucesso.'
-    );
+    pacienteSelecionadoChamada = paciente;
+
+    abrirModal("modalChamadaNovamente");
 }
 
 
-// ALERTA DE EXCLUSÃO
-function alertExclusaoDeSucesso() {
+function abrirModalPacienteExtra() {
 
-    mostrarToast(
-        'success',
-        'Paciente excluído',
-        'Paciente excluído com sucesso.'
-    );
+    $.ajax({
+        url: "/todosPacientes",
+        type: "get",
+
+        success: function (retorno) {
+
+            $("#listaPacienteExtra").fadeIn();
+            $("#listaPacienteExtra").html(retorno);
+        },
+
+        error: function (xhr) {
+
+            console.error(
+                "Erro ao carregar pacientes.",
+                xhr.responseText
+            );
+        }
+    });
+
+    abrirModal("modalPacienteExtra");
 }
 
 
+/* =========================
+   CONFIRMAR CADASTRO
+========================= */
 
-function confirmarCadastro(){
+function confirmarCadastro() {
+
     alertDeSucesso();
-    setTimeout(
-        function(){
-            document.formulario.submit();}, 1000);
+
+    setTimeout(function () {
+        document.getElementById("formulario").submit();
+    }, 1000);
+
     return true;
 }
 
 
+/* =========================
+   INFORMAR CHEGADA
+========================= */
 
+function informaChegadaPaciente() {
 
-//FORMS
-function informaChegadaPaciente(){
-    document.getElementById("formularioChegada").setAttribute("action", "/pacienteDoDia/" + pacienteSelecionadoChegada.id);
-    document.formularioChegada.submit();
-}
+    var formulario = document.getElementById("formularioChegada");
 
-function chamarPaciente(){
-    document.getElementById("formularioChamada").setAttribute("action", "/pacienteDoDia/" + pacienteSelecionadoChamada.id);
-    document.formularioChamada.submit();
-}
+    formulario.action =
+        "/pacienteDoDia/" + pacienteSelecionadoChegada.id;
 
-
-function chamarPacienteNovamente(){
-    document.getElementById("formularioChamada").setAttribute("action", "/chamarNovamente/" + pacienteSelecionadoChamada.id);
-    document.formularioChamada.submit();
-}
-
-function chamarAcompanhante(){
-    document.getElementById("formularioChamada").setAttribute("action", "/chamarAcompanhante/" + pacienteSelecionadoChamada.id);
-    document.formularioChamada.submit();
-}
-
-function alterarPaciente(){
-    document.formularioEdicao.submit();
+    formulario.submit();
 }
 
 
+/* =========================
+   CHAMAR PACIENTE
+========================= */
 
-//EVITAR O BOTAO ENTER
-function EnterKeyFilter()
- {  
-   if (window.event.keyCode == 13)
-   {   
-       event.returnValue=false;
-       event.cancel = true;
-   }
- }
+function chamarPaciente() {
 
- var idPacienteASerExcluido ;
+    var formulario = document.getElementById("formularioChamada");
+
+    formulario.action =
+        "/pacienteDoDia/" + pacienteSelecionadoChamada.id;
+
+    formulario.submit();
+}
 
 
- function abrirModalExcluirPacienteDoDia(idPaciente){
- 
-     idPacienteASerExcluido = idPaciente;
-     $('#modalExcluirPacienteDoDia').modal('show');
- }
- 
- 
- function excluirPacienteDoDia(){
- 
+/* =========================
+   CHAMAR NOVAMENTE
+========================= */
+
+function chamarPacienteNovamente() {
+
+    var formulario = document.getElementById("formularioChamada");
+
+    formulario.action =
+        "/chamarNovamente/" + pacienteSelecionadoChamada.id;
+
+    formulario.submit();
+}
+
+
+/* =========================
+   CHAMAR ACOMPANHANTE
+========================= */
+
+function chamarAcompanhante() {
+
+    var formulario = document.getElementById("formularioChamada");
+
+    formulario.action =
+        "/chamarAcompanhante/" + pacienteSelecionadoChamada.id;
+
+    formulario.submit();
+}
+
+
+/* =========================
+   ALTERAR PACIENTE DO DIA
+========================= */
+
+function alterarPaciente() {
+
+    document.getElementById("formularioEdicao").submit();
+}
+
+
+/* =========================
+   EXCLUIR PACIENTE DO DIA
+========================= */
+
+function abrirModalExcluirPacienteDoDia(idPaciente) {
+
+    idPacienteASerExcluido = idPaciente;
+
+    abrirModal("modalExcluirPacienteDoDia");
+}
+
+
+function excluirPacienteDoDia() {
+
     alertExclusaoDeSucesso();
- 
-     setTimeout(
-         function(){
-             
-             document.getElementById("idPacienteExcluido").value = idPacienteASerExcluido;
-            
-             formularioExclusao.setAttribute("action","");
-             formularioExclusao.action = "pacienteDoDia/"+idPacienteASerExcluido ;
-             formularioExclusao.submit();
-         }, 1000);
- }
-    
- function alertExclusaoDeSucesso(){
-     document.getElementById('alert-exclusao-success').style.display = 'block';
-     
-     setTimeout(
-         function(){
-                 document.getElementById('alert-success').style.display = 'none'}, 2000);
- }
- 
 
- 
+    setTimeout(function () {
+
+        var formularioExclusao =
+            document.getElementById("formularioExclusao");
+
+        document.getElementById("idPacienteExcluido").value =
+            idPacienteASerExcluido;
+
+        formularioExclusao.action =
+            "/pacienteDoDia/" + idPacienteASerExcluido;
+
+        formularioExclusao.submit();
+
+    }, 1000);
+}
+
+
+/* =========================
+   ADICIONAR PACIENTE EXTRA
+========================= */
+
 function adicionarPacienteExtra() {
 
     var listaDeCamposInvalidos = [];
 
-    var nome = formularioPacienteExtra.paciente.value;
-    var sala = formularioPacienteExtra.salaPacienteExtra.value;
-    var turno = formularioPacienteExtra.turnoPacienteExtra.value;
-    var motivo = formularioPacienteExtra.motivoPacienteExtra.value;
+    var formulario = document.getElementById("formularioPacienteExtra");
 
-    if (nome == "") {
-        listaDeCamposInvalidos.push("É necessário selecionar um paciente");
+    var nome = formulario.paciente.value;
+    var sala = formulario.salaPacienteExtra.value;
+    var turno = formulario.turnoPacienteExtra.value;
+    var motivo = formulario.motivoPacienteExtra.value;
+
+    if (nome === "") {
+        listaDeCamposInvalidos.push(
+            "É necessário selecionar um paciente"
+        );
     }
 
-    if (sala == "") {
-        listaDeCamposInvalidos.push("É necessário selecionar uma sala");
+    if (sala === "") {
+        listaDeCamposInvalidos.push(
+            "É necessário selecionar uma sala"
+        );
     }
 
-    if (turno == "") {
-        listaDeCamposInvalidos.push("É necessário selecionar um turno");
+    if (turno === "") {
+        listaDeCamposInvalidos.push(
+            "É necessário selecionar um turno"
+        );
     }
 
     if (motivo === "" || motivo === null) {
-        listaDeCamposInvalidos.push("É necessário selecionar um motivo");
+        listaDeCamposInvalidos.push(
+            "É necessário selecionar um motivo"
+        );
     }
 
     if (listaDeCamposInvalidos.length > 0) {
 
         alertDeErro(listaDeCamposInvalidos);
-        return 0;
-
-    } else {
-
-        alertDeSucesso();
-
-        setTimeout(function () {
-            document.formularioPacienteExtra.submit();
-        }, 1000);
-
+        return false;
     }
+
+    alertDeSucesso("Paciente incluído com sucesso!");
+
+    setTimeout(function () {
+        formulario.submit();
+    }, 1000);
+
+    return true;
 }
 
-// Abrir modal de filtro do PDF
+
+/* =========================
+   GERAR PDF
+========================= */
+
 function abrirModalPdf() {
-    $('#modalPdf').modal('show');
+
+    abrirModal("modalPdf");
 }
 
-// Validar período antes de gerar o PDF
-// Validar período antes de gerar o PDF
 
 function validarPeriodoPdf() {
 
@@ -367,9 +298,9 @@ function validarPeriodoPdf() {
     return true;
 }
 
-// Limpar campos de data do filtro PDF
+
 function limparDatasPdf() {
+
     document.getElementById("dataInicioPdf").value = "";
     document.getElementById("dataFimPdf").value = "";
 }
-

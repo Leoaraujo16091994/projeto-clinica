@@ -1,0 +1,405 @@
+
+/* =========================
+   ELEMENTOS COMPARTILHADOS
+========================= */
+
+#tituloPagina {
+    border-bottom: 3px solid;
+}
+
+.btn-toolbar {
+    float: right;
+}
+
+#btnCadastrar {
+    left: 2%;
+}
+
+label {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* =========================
+   CABEÇALHO DAS TABELAS
+========================= */
+
+tr,
+th {
+    background: #eee;
+    text-align: center;
+    color: #73879c !important;
+}
+
+thead {
+    caption-side: top;
+    color: #73879c !important;
+}
+
+/* =========================
+   TOAST - CONTAINER
+========================= */
+
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    max-width: calc(100% - 40px);
+}
+
+/* =========================
+   TOAST - BASE
+========================= */
+
+.toast-custom {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid #dc3545;
+    overflow: hidden;
+    animation: toastEntrada 0.35s ease forwards;
+}
+
+.toast-custom-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.toast-custom-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-custom-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 4px;
+}
+
+.toast-custom-message {
+    font-size: 14px;
+    color: #495057;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+.toast-custom-close {
+    border: none;
+    background: transparent;
+    color: #6c757d;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* =========================
+   TOAST - ERRO
+========================= */
+
+.toast-custom.error {
+    background: #fff1f2;
+    border-left-color: #dc3545;
+}
+
+.toast-custom.error .toast-custom-icon {
+    color: #dc3545;
+    background: #ffe0e3;
+}
+
+.toast-custom.error .toast-custom-title {
+    color: #dc3545;
+}
+
+.toast-custom.error .toast-custom-message {
+    color: #842029;
+}
+
+/* =========================
+   TOAST - SUCESSO
+========================= */
+
+.toast-custom.success {
+    background: #f0fdf4;
+    border-left-color: #198754;
+}
+
+.toast-custom.success .toast-custom-icon {
+    color: #198754;
+    background: #d1fae5;
+}
+
+.toast-custom.success .toast-custom-title {
+    color: #198754;
+}
+
+.toast-custom.success .toast-custom-message {
+    color: #166534;
+}
+
+/* =========================
+   TOAST - AVISO
+========================= */
+
+.toast-custom.warning {
+    background: #fffbeb;
+    border-left-color: #ffc107;
+}
+
+.toast-custom.warning .toast-custom-icon {
+    color: #b58105;
+    background: #fef3c7;
+}
+
+.toast-custom.warning .toast-custom-title {
+    color: #b58105;
+}
+
+/* =========================
+   TOAST - INFORMAÇÃO
+========================= */
+
+.toast-custom.info {
+    background: #eff6ff;
+    border-left-color: #0d6efd;
+}
+
+.toast-custom.info .toast-custom-icon {
+    color: #0d6efd;
+    background: #dbeafe;
+}
+
+.toast-custom.info .toast-custom-title {
+    color: #0d6efd;
+}
+
+/* =========================
+   TOAST - PROGRESSO
+========================= */
+
+.toast-custom-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.12);
+    animation: toastProgresso 5s linear forwards;
+}
+
+/* =========================
+   ANIMAÇÕES
+========================= */
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+}
+
+@keyframes toastProgresso {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0;
+    }
+}
+
+.toast-custom.removendo {
+    animation: toastSaida 0.3s ease forwards;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 576px) {
+    #toast-container {
+        top: 10px;
+        right: 10px;
+        width: calc(100% - 20px);
+        max-width: none;
+    }
+
+    .btn-toolbar {
+        float: none;
+    }
+}
+/* =========================
+   TABELAS - PACIENTES
+========================= */
+
+/* Fonte geral da tabela */
+#lista-pacientes,
+#lista-pacientes-hoje {
+    font-size: 20px;
+}
+
+/* Cabeçalho das colunas */
+#lista-pacientes thead th,
+#lista-pacientes-hoje thead th,
+#lista-pacientes_wrapper .dataTables_scrollHead th,
+#lista-pacientes-hoje_wrapper .dataTables_scrollHead th {
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+/* Conteúdo das linhas */
+#lista-pacientes tbody td,
+#lista-pacientes-hoje tbody td {
+    font-size: 20px !important;
+    vertical-align: middle;
+}
+
+/* Botões dentro das tabelas */
+#lista-pacientes button,
+#lista-pacientes-hoje button,
+#lista-pacientes .btn,
+#lista-pacientes-hoje .btn {
+    font-size: 18px;
+}
+
+/* =========================
+   MENU SUPERIOR - AJUSTE
+========================= */
+
+/* Altura do menu superior */
+body.nav-md .top_nav .nav_menu {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 !important;
+}
+
+/* Título da página */
+body.nav-md .top_nav .nav_menu label {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 56px;
+}
+
+/* Texto do título */
+body.nav-md .top_nav .nav_menu label h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 56px !important;
+    font-size: 22px;
+}
+
+/* Área do conteúdo abaixo do menu */
+body.nav-md .container.body .right_col {
+    padding-top: 10px !important;
+}
+
+
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
+.top_nav .nav_menu {
+    display: flex;
+    align-items: center;
+    height: 50px !important;
+    min-height: 50px !important;
+    padding: 0 15px !important;
+}
+
+/* Botão do menu lateral */
+.top_nav .nav_menu .nav.toggle {
+    float: none !important;
+    height: 50px;
+    margin: 0 15px 0 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+/* Título da página */
+.top_nav .nav_menu > label {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.top_nav .nav_menu > label h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: normal !important;
+    font-size: 22px;
+}
+
+/* Usuário e dropdown */
+.top_nav .nav_menu > ul.nav {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+}
+
+.top_nav .nav_menu > ul.nav > li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.top_nav .nav_menu > ul.nav > li > a {
+    padding: 15px !important;
+}
+
+
+
+/* =========================
+   ESPAÇAMENTO SUPERIOR DO CONTEÚDO
+========================= */
+
+body.nav-md .container.body .main_container .right_col {
+    padding-top: 0 !important;
+}
+
+/* Remove margem superior do container interno */
+body.nav-md .container.body .main_container .right_col > div {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
