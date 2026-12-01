@@ -334,39 +334,20 @@
 
             <div class="modal-body">
 
-                <!-- Mensagem de validação -->
-                <div id="mensagemPeriodoPdf"
-                     class="alert alert-danger d-none"
-                     role="alert">
-                </div>
-
                 <form id="formularioPdf"
                       method="GET"
                       action="{{ route('pacienteDoDia.pdf') }}"
-                      target="_blank"
-                      onsubmit="return validarPeriodoPdf()">
+                      target="_blank">
 
                     <div class="mb-3">
-                        <label for="dataInicioPdf" class="form-label">
-                            Data de início
+                        <label for="dataPdf" class="form-label">
+                            Data do relatório
                         </label>
 
                         <input type="date"
                                class="form-control"
-                               id="dataInicioPdf"
-                               name="dataInicio"
-                               required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="dataFimPdf" class="form-label">
-                            Data de fim
-                        </label>
-
-                        <input type="date"
-                               class="form-control"
-                               id="dataFimPdf"
-                               name="dataFim"
+                               id="dataPdf"
+                               name="data"
                                required>
                     </div>
 
@@ -374,7 +355,7 @@
                         <button type="button"
                                 class="btn btn-secondary"
                                 data-bs-dismiss="modal"
-                                onclick="limparDatasPdf()">
+                                onclick="limparDataPdf()">
                             Cancelar
                         </button>
 

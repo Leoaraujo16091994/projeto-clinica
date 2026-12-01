@@ -196,52 +196,24 @@ class PacienteDoDiaController extends Controller
     
     public function imprimirPdf(Request $request)
     {
-        // Ajustes para geração do PDF.
-        // O servidor tem 1 GB de RAM, então evite usar -1.
+        // Limite de memória e tempo para geração do PDF.
         ini_set('memory_limit', '256M');
         set_time_limit(120);
 
-        // Validação das datas recebidas.
+        // Valida somente uma data.
         $request->validate([
-            'dataInicio' => 'required|date_format:Y-m-d',
-            'dataFim' => 'required|date_format:Y-m-d',
+            'data' => 'required|date_format:Y-m-d',
         ]);
 
-        $dataInicio = $request->dataInicio;
-        $dataFim = $request->dataFim;
+        $data = $request->data;
 
-        // A data final não pode ser anterior à inicial.
-        if ($dataInicio > $dataFim) {
-            return redirect()
-                ->back()
-                ->withErrors([
-                    'dataFim' => 'A data de fim não pode ser anterior à data de início.',
-                ])
-                ->withInput();
-        }
+        // Intervalo correspondente exclusivamente ao dia selecionado.
+        $inicio = Carbon::createFromFormat('Y-m-d', $data)
+            ->startOfDay();
 
-        // Limite máximo de aproximadamente um mês.
-        $limitePeriodo = Carbon::parse($dataInicio)
-            ->addMonth()
-            ->format('Y-m-d');
+        $fim = $inicio->copy()->addDay();
 
-        if ($dataFim > $limitePeriodo) {
-            return redirect()
-                ->back()
-                ->withErrors([
-                    'dataFim' => 'O período máximo permitido para o PDF é de 1 mês.',
-                ])
-                ->withInput();
-        }
-
-        // Intervalo completo dos dias selecionados.
-        $inicio = $dataInicio . ' 00:00:00';
-
-        $fim = Carbon::parse($dataFim)
-            ->addDay()
-            ->format('Y-m-d 00:00:00');
-
-        // Busca os pacientes dentro do período.
+        // Busca somente os pacientes daquele dia.
         $pacientesDoDia = DB::table('pacientes_do_dia')
             ->join(
                 'paciente',
@@ -265,17 +237,15 @@ class PacienteDoDiaController extends Controller
             ->orderBy('paciente.nome_completo')
             ->get();
 
-        // Gera o HTML usando a view do relatório.
+        // Gera o HTML do relatório.
         $html = view('pacienteDoDia.pdf', [
             'pacientesDoDia' => $pacientesDoDia,
-            'dataInicio' => $dataInicio,
-            'dataFim' => $dataFim,
+            'data' => $data,
         ])->render();
 
-        // Libera a coleção após gerar o HTML.
         unset($pacientesDoDia);
 
-        // Configura o Dompdf.
+        // Configuração do Dompdf.
         $options = new Options();
         $options->set('defaultFont', 'DejaVu Sans');
 
@@ -283,7 +253,6 @@ class PacienteDoDiaController extends Controller
 
         $dompdf->loadHtml($html, 'UTF-8');
 
-        // Libera o HTML original após carregá-lo no Dompdf.
         unset($html);
 
         $dompdf->setPaper('A4', 'landscape');
@@ -291,25 +260,19 @@ class PacienteDoDiaController extends Controller
         // Gera o PDF.
         $dompdf->render();
 
-        // Obtém o conteúdo do PDF.
         $pdf = $dompdf->output();
 
-        // Libera o Dompdf antes de retornar a resposta.
         unset($dompdf);
 
         if (function_exists('gc_collect_cycles')) {
             gc_collect_cycles();
         }
 
-        // Nome do arquivo.
-        $nomeArquivo =
-            'pacientes-' .
-            date('d-m-Y', strtotime($dataInicio)) .
-            '-a-' .
-            date('d-m-Y', strtotime($dataFim)) .
+        // Nome do arquivo com a data selecionada.
+        $nomeArquivo = 'pacientes-' .
+            date('d-m-Y', strtotime($data)) .
             '.pdf';
 
-        // Retorna o PDF para abrir no navegador.
         return response($pdf, 200)
             ->header('Content-Type', 'application/pdf')
             ->header(
@@ -317,6 +280,4 @@ class PacienteDoDiaController extends Controller
                 'inline; filename="' . $nomeArquivo . '"'
             );
     }
-
-
 }

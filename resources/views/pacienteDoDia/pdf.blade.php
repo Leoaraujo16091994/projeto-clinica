@@ -56,7 +56,7 @@
     <h2>Relatório de Pacientes do Dia</h2>
 
     <div class="data">
-        Data: {{ date('d/m/Y', strtotime($dataInicio)) }} a {{ date('d/m/Y', strtotime($dataFim)) }}
+        Data: {{ date('d/m/Y', strtotime($data)) }}
     </div>
 
     <table>
@@ -126,7 +126,7 @@
                             ? date('d/m/Y H:i', strtotime($paciente->updated_at))
                             : '-' }}
                     </td>
-                    
+
                     <td>
                         {{
                             [
@@ -135,16 +135,13 @@
                             ][$paciente->motivo_paciente_extra] ?? 'Normal'
                         }}
                     </td>
-
-
-
-                  </tr>
+                </tr>
 
             @empty
 
                 <tr>
                     <td colspan="9" style="text-align: center;">
-                        Nenhum paciente registrado hoje.
+                        Nenhum paciente registrado nesta data.
                     </td>
                 </tr>
 
@@ -152,26 +149,27 @@
         </tbody>
     </table>
 
-   <div class="total">
-    Total de pacientes chamados:
-    {{ $pacientesDoDia->where('chamado', 2)->count() }}
+    <div class="total">
+        Total de pacientes chamados:
+        {{ $pacientesDoDia->where('chamado', 2)->count() }}
 
-    <br>
+        <br>
 
-    Total de pacientes normal:
-    {{ $pacientesDoDia->filter(function ($paciente) {
-        return is_null($paciente->motivo_paciente_extra);
-    })->count() }}
+        Total de pacientes normal:
+        {{ $pacientesDoDia->filter(function ($paciente) {
+            return is_null($paciente->motivo_paciente_extra);
+        })->count() }}
 
-    <br>
+        <br>
 
-    Total de pacientes extra:
-    {{ $pacientesDoDia->where('motivo_paciente_extra', 2)->count() }}
+        Total de pacientes extra:
+        {{ $pacientesDoDia->where('motivo_paciente_extra', 2)->count() }}
 
-    <br>
+        <br>
 
-    Total de pacientes troca:
-    {{ $pacientesDoDia->where('motivo_paciente_extra', 1)->count() }}
-</div>
+        Total de pacientes troca:
+        {{ $pacientesDoDia->where('motivo_paciente_extra', 1)->count() }}
+    </div>
+
 </body>
 </html>
