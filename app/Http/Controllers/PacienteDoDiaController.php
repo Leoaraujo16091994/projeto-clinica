@@ -189,8 +189,13 @@ class PacienteDoDiaController extends Controller
         return back()->withInput();
     }
 
+   
     public function imprimirPdf(Request $request)
     {
+        // Limite maior somente durante a geração deste PDF
+        ini_set('memory_limit', '256M');
+        set_time_limit(120);
+
         $request->validate([
             "dataInicio" => "required|date_format:Y-m-d",
             "dataFim" => "required|date_format:Y-m-d",
@@ -199,7 +204,6 @@ class PacienteDoDiaController extends Controller
         $dataInicio = $request->dataInicio;
         $dataFim = $request->dataFim;
 
-        // Validação adicional no servidor
         if ($dataInicio > $dataFim) {
             return redirect()
                 ->back()
@@ -209,6 +213,14 @@ class PacienteDoDiaController extends Controller
                 ]);
         }
 
+        // Início do período
+        $inicio = $dataInicio . " 00:00:00";
+
+        // Início do dia seguinte à data final
+        $fim = \Carbon\Carbon::parse($dataFim)
+            ->addDay()
+            ->format("Y-m-d 00:00:00");
+
         $pacientesDoDia = DB::table("pacientes_do_dia")
             ->join(
                 "paciente",
@@ -216,8 +228,8 @@ class PacienteDoDiaController extends Controller
                 "=",
                 "paciente.id"
             )
-            ->whereDate("pacientes_do_dia.created_at", ">=", $dataInicio)
-            ->whereDate("pacientes_do_dia.created_at", "<=", $dataFim)
+            ->where("pacientes_do_dia.created_at", ">=", $inicio)
+            ->where("pacientes_do_dia.created_at", "<", $fim)
             ->select(
                 "paciente.nome_completo",
                 "pacientes_do_dia.chegou",
@@ -238,12 +250,19 @@ class PacienteDoDiaController extends Controller
             "dataFim" => $dataFim,
         ])->render();
 
+        // Libera a coleção após montar o HTML
+        unset($pacientesDoDia);
+
         $options = new Options();
         $options->set("defaultFont", "DejaVu Sans");
 
         $dompdf = new Dompdf($options);
 
         $dompdf->loadHtml($html, "UTF-8");
+
+        // Libera a string HTML após carregá-la
+        unset($html);
+
         $dompdf->setPaper("A4", "landscape");
         $dompdf->render();
 
@@ -254,11 +273,16 @@ class PacienteDoDiaController extends Controller
             date("d-m-Y", strtotime($dataFim)) .
             ".pdf";
 
-        return response($dompdf->output(), 200)
+        $pdf = $dompdf->output();
+
+        unset($dompdf);
+
+        return response($pdf, 200)
             ->header("Content-Type", "application/pdf")
             ->header(
                 "Content-Disposition",
                 'inline; filename="' . $nomeArquivo . '"'
             );
     }
+
 }
