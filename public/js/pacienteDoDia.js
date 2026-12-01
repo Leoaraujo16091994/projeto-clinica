@@ -304,3 +304,68 @@ function limparDatasPdf() {
     document.getElementById("dataInicioPdf").value = "";
     document.getElementById("dataFimPdf").value = "";
 }
+
+
+function validarPeriodoPdf() {
+    const dataInicio = document.getElementById('dataInicioPdf').value;
+    const dataFim = document.getElementById('dataFimPdf').value;
+    const mensagem = document.getElementById('mensagemPeriodoPdf');
+
+    mensagem.classList.add('d-none');
+    mensagem.textContent = '';
+
+    if (!dataInicio || !dataFim) {
+        return true;
+    }
+
+    // Converte as datas para UTC para evitar problemas de fuso horário
+    const inicio = new Date(dataInicio + 'T00:00:00Z');
+    const fim = new Date(dataFim + 'T00:00:00Z');
+
+    if (fim < inicio) {
+        mensagem.textContent =
+            'A data de fim não pode ser anterior à data de início.';
+
+        mensagem.classList.remove('d-none');
+        return false;
+    }
+
+    // Calcula o limite de um mês, considerando meses com
+    // quantidades diferentes de dias.
+    const ano = inicio.getUTCFullYear();
+    const mes = inicio.getUTCMonth();
+    const dia = inicio.getUTCDate();
+
+    const ultimoDiaMesSeguinte = new Date(
+        Date.UTC(ano, mes + 2, 0)
+    ).getUTCDate();
+
+    const diaLimite = Math.min(dia, ultimoDiaMesSeguinte);
+
+    const limite = new Date(
+        Date.UTC(ano, mes + 1, diaLimite)
+    );
+
+    // Um mês inclusivo: início + um mês - 1 dia
+    limite.setUTCDate(limite.getUTCDate() - 1);
+
+    if (fim > limite) {
+        mensagem.textContent =
+            'O período máximo permitido para gerar o PDF é de 1 mês. ' +
+            'Por favor, selecione um período menor.';
+
+        mensagem.classList.remove('d-none');
+        return false;
+    }
+
+    return true;
+}
+
+function limparDatasPdf() {
+    document.getElementById('dataInicioPdf').value = '';
+    document.getElementById('dataFimPdf').value = '';
+
+    const mensagem = document.getElementById('mensagemPeriodoPdf');
+    mensagem.textContent = '';
+    mensagem.classList.add('d-none');
+}

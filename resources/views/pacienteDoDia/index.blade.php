@@ -317,37 +317,78 @@
 </div>
 
 <!-- MODAL DE FILTRO DO PDF -->
-<div class="modal fade" id="modalPdf" tabindex="-1" aria-labelledby="modalPdfLabel" aria-hidden="true">
+<div class="modal fade" id="modalPdf" tabindex="-1"
+     aria-labelledby="modalPdfLabel" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
+
             <div class="modal-header">
-                <h5 class="modal-title" id="modalPdfLabel">Gerar relatório de pacientes</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title" id="modalPdfLabel">
+                    Gerar relatório de pacientes
+                </h5>
+
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body">
-                <form id="formularioPdf" method="GET" action="{{ route('pacienteDoDia.pdf') }}" target="_blank" onsubmit="return validarPeriodoPdf()">
+
+                <!-- Mensagem de validação -->
+                <div id="mensagemPeriodoPdf"
+                     class="alert alert-danger d-none"
+                     role="alert">
+                </div>
+
+                <form id="formularioPdf"
+                      method="GET"
+                      action="{{ route('pacienteDoDia.pdf') }}"
+                      target="_blank"
+                      onsubmit="return validarPeriodoPdf()">
+
                     <div class="mb-3">
-                        <label for="dataInicioPdf" class="form-label">Data de início</label>
-                        <input type="date" class="form-control" id="dataInicioPdf" name="dataInicio" required>
+                        <label for="dataInicioPdf" class="form-label">
+                            Data de início
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataInicioPdf"
+                               name="dataInicio"
+                               required>
                     </div>
 
                     <div class="mb-3">
-                        <label for="dataFimPdf" class="form-label">Data de fim</label>
-                        <input type="date" class="form-control" id="dataFimPdf" name="dataFim" required>
+                        <label for="dataFimPdf" class="form-label">
+                            Data de fim
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="dataFimPdf"
+                               name="dataFim"
+                               required>
                     </div>
 
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="limparDatasPdf()">
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                                onclick="limparDatasPdf()">
                             Cancelar
                         </button>
-                        <button type="submit" class="btn btn-primary">Gerar PDF</button>
+
+                        <button type="submit" class="btn btn-primary">
+                            Gerar PDF
+                        </button>
                     </div>
+
                 </form>
             </div>
         </div>
     </div>
 </div>
+
 
 @if(count($pacientesDoDia) > 0)
 
