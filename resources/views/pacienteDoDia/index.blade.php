@@ -461,7 +461,7 @@
 @endsection
 
 @section('extra_scripts')
-    <script src="{{ asset('js/pacienteDoDia.js') }}"></script>
+    <script src="{{ asset('js/pacienteDoDia.js') }}?v={{ filemtime(public_path('js/pacienteDoDia.js')) }}"></script>
 
     @if(Session::has('errors'))
         <script>
